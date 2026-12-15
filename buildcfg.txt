@@ -1076,6 +1076,9 @@ WIA20500 = empty
 WIA20501 = empty
 WIA20502 = empty
 
+; Cursor for ZDoom-based ports
+DOOMCURS
+
 #else /* #ifndef PHASE2 */
 
 #ifndef FREEDM
