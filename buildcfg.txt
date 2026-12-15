@@ -147,6 +147,9 @@ FREEDOOM
 DBIGFONT
 TEXTCOLO
 
+; Cursor for ZDoom-based ports
+DOOMCURS
+
 ; Language used by ZDoom-based ports for string replacement
 ; and internationalization.
 LANGUAGE
