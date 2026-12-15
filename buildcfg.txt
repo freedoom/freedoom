@@ -147,9 +147,6 @@ FREEDOOM
 DBIGFONT
 TEXTCOLO
 
-; Cursor for ZDoom-based ports
-DOOMCURS
-
 ; Language used by ZDoom-based ports for string replacement
 ; and internationalization.
 LANGUAGE
@@ -1078,6 +1075,9 @@ WIA20402 = empty
 WIA20500 = empty
 WIA20501 = empty
 WIA20502 = empty
+
+; Cursor for ZDoom-based ports
+DOOMCURS
 
 #else /* #ifndef PHASE2 */
 
