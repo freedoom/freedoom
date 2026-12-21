@@ -2,9 +2,6 @@
 
 VERSION=$(shell git describe --abbrev=8 --dirty 2>/dev/null || echo v0.14.0-alpha-unknown)
 WADS=wads
-ASCIIDOC=asciidoc
-ADOCOPTS=--backend=html5 --conf-file=.adoc-layout.conf
-ASCIIDOC_MAN=a2x -f manpage
 CPP=scripts/simplecpp
 DEUTEX=deutex
 DEUTEX_BASIC_ARGS=-v0 -rate accept
@@ -101,13 +98,13 @@ $(FREEDOOM2): wadinfo_phase2.txt subdirs
 	$(RM) $@
 	$(DEUTEX) $(DEUTEX_ARGS) -iwad -build wadinfo_phase2.txt $@
 
-%.html: %.adoc
-	$(ASCIIDOC) $(ADOCOPTS) $<
+%.html: %.md
+	pandoc -f gfm -t html $< -o $@
 
 manual/freedoom-manual-%.pdf: manual/freedoom-manual-%.adoc
 	$(MAKE) -C manual $(subst manual/,,$@)
 
-COPYING.txt: COPYING.adoc
+COPYING.txt: COPYING.md
 	unix2dos --add-bom --newfile $< $@
 
 CREDITS.txt: CREDITS
@@ -237,14 +234,11 @@ rebuild-nodes: $(addprefix levels/,$(addsuffix .wad,$(NODE_BUILDER_LEVELS)))
 	do \
 		$(NODE_BUILDER) $$level -o $$level; \
 	done
-	
-# Update feed.mxl (RSS feed) on the website based on NEWS.adoc. This assumes
-# that the website has the same parent directory as this build.
-news-to-feed: NEWS.adoc
-	scripts/news-to-feed NEWS.adoc ../freedoom.github.io/feed.xml
 
-%.6:
-	$(MAKE) ASCIIDOC_MAN="$(ASCIIDOC_MAN)" -C dist $@
+# Update feed.mxl (RSS feed) on the website based on NEWS.md. This assumes
+# that the website has the same parent directory as this build.
+news-to-feed: NEWS.md
+	scripts/news-to-feed NEWS.md ../freedoom.github.io/feed.xml
 
 %.png:
 	$(MAKE) -C dist $@
@@ -258,7 +252,8 @@ waddir?=/share/games/doom
 target=$(DESTDIR)$(prefix)
 
 install-freedm: $(FREEDM) $(HTMLDOCS) $(MANUAL_PDF_FILES) \
-                freedm.6 io.github.freedoom.FreeDM.png
+                io.github.freedoom.FreeDM.png
+	$(MAKE) -C dist freedm.6
 	install -Dm 644 dist/io.github.freedoom.FreeDM.desktop \
 	                -t "$(target)/share/applications"
 	install -Dm 644 dist/io.github.freedoom.FreeDM.metainfo.xml \
@@ -269,13 +264,14 @@ install-freedm: $(FREEDM) $(HTMLDOCS) $(MANUAL_PDF_FILES) \
 	install -Dm 644 dist/io.github.freedoom.FreeDM.png \
 	                -t "$(target)$(icodir)"
 	install -Dm 644 CREDITS CREDITS-LEVELS CREDITS-MUSIC NEWS.html README.html -t "$(target)$(docdir)/freedm"
-	install -Dm 644 COPYING.adoc "$(target)$(docdir)/freedm/COPYING"
+	install -Dm 644 COPYING.md "$(target)$(docdir)/freedm/COPYING"
 	-install -Dm 644 $(MANUAL_PDF_FILES) -t "$(target)$(docdir)/freedm"
 
 install-freedoom: $(FREEDOOM1) $(FREEDOOM2) $(HTMLDOCS)                 \
-                  $(MANUAL_PDF_FILES) freedoom1.6 freedoom2.6    \
+                  $(MANUAL_PDF_FILES)                                   \
                   io.github.freedoom.Phase1.png                         \
                   io.github.freedoom.Phase2.png
+	$(MAKE) -C dist freedoom1.6 freedoom2.6
 	install -Dm 644 dist/io.github.freedoom.Phase1.desktop \
 	                -t "$(target)/share/applications"
 	install -Dm 644 dist/io.github.freedoom.Phase2.desktop \
@@ -295,7 +291,7 @@ install-freedoom: $(FREEDOOM1) $(FREEDOOM2) $(HTMLDOCS)                 \
 	                -t "$(target)$(icodir)"
 	install -Dm 644 CREDITS CREDITS-LEVELS CREDITS-MUSIC NEWS.html README.html \
 	                -t "$(target)$(docdir)/freedoom"
-	install -Dm 644 COPYING.adoc "$(target)$(docdir)/freedoom/COPYING"
+	install -Dm 644 COPYING.md "$(target)$(docdir)/freedoom/COPYING"
 	-install -Dm 644 $(MANUAL_PDF_FILES) -t "$(target)$(docdir)/freedoom"
 
 # For the following uninstall targets the manual arguments are intentionally

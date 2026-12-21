@@ -1,7 +1,6 @@
 # Please keep each section in ASCII (LC_ALL=C sort) order.
 
 # File patterns to ignore. This applies recursively to all subdirectories.
-*.6
 *.bak
 *.html
 *.ini

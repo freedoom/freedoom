@@ -1,0 +1,40 @@
+.\" SPDX-License-Identifier: CC0-1.0
+.TH FREEDOOM 6 "" "Freedoom"
+.SH NAME
+freedoom \- Automatically launch Freedoom with an engine
+.SH SYNOPSIS
+\fBfreedoom\fR [\fI\-p\fR \fIDOOMPORT\fR [\fI\-\-\fR]] [\fIARGS\fR]
+.SH DESCRIPTION
+Freedoom is a project to create a complete free\-content game based on
+the \fIDoom\fR engine (often called “source ports” or simply “ports”),
+which itself is free software.  In addition, it maintains
+compatibility with \fIDoom\fR and is capable of playing the wide
+variety of modifications (“mods”) that have been released by an active
+community since 1993.
+.PP
+This command is a simple shell script to assist in running Freedoom,
+which is not a game engine itself nor part of any engine project, but
+playing Freedoom should remain simple.  The script tries to
+automatically select an engine based on a hard\-coded list, but three
+overrides are available, in order of precedence: command\-line
+argument, environment variable, and a \fB$HOME/.doomport\fR symbolic
+link.  Passing \fI\-p DOOMPORT\fR runs Freedoom using the
+\fIDOOMPORT\fR specified.  Setting the \fIDOOMPORT\fR environment
+variable is similar, running the engine specified in the variable.  An
+additional permanent setting is via the \fB$HOME/.doomport\fR symbolic
+link, which may point to an executable to run.
+.PP
+Additional arguments passed to the program, or after specifying
+-fI\-\-\fR as the first option, will be passed to the engine being
+called.  This can allow you to use options such as \fI\-file\fR to
+load mods or anything else available with the engine of choice.
+.SH COPYRIGHT
+Freedoom is licensed under a permissive three\-clause BSD license.
+For details, see the source tree or the \fBCOPYING\fR file that was
+installed by distribution packaging.
+.PP
+This manual page and the launcher script are both placed under the
+Creative Commons Zero license, which may be treated as public domain
+in jurisdictions that recognize works placed into the public domain.
+.SH SEE ALSO
+\fBchocolate\-doom\fR(6), \fBcrispy\-doom\fR(6), \fBprboom\-plus\fR(6)
