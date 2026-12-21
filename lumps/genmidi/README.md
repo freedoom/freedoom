@@ -1,11 +1,11 @@
-= The dark and forgotten art of GENMIDI
+# The dark and forgotten art of GENMIDI
 
 Doom's music consists (effectively) of MIDI music files. MIDI is an odd
 beast. The General MIDI standard defines a set of 128 common instruments
 supported by MIDI playback systems. For example, instrument #10 is
 “Glockenspiel”. You can think of them like the instrument presets on
 an electronic keyboard. You can find a full list of instruments
-https://secure.wikimedia.org/wikipedia/en/wiki/General_MIDI[on Wikipedia].
+[on Wikipedia](https://secure.wikimedia.org/wikipedia/en/wiki/General_MIDI).
 
 Modern synthesizers, keyboards and operating systems with MIDI playback
 capability use recorded samples of real musical instruments, so when
@@ -49,19 +49,19 @@ which isn't so good. So this directory has a script that builds a
 GENMIDI lump out of individual SBI files, the idea being that they can
 individually be replaced with better ones to improve it.
 
-== Editing instruments
+## Editing instruments
 
 First of all, make sure you follow the same rules as any other Freedoom
 submissions. DO NOT USE SBI FILES OFF WEBSITES. Everything has to be
 completely original content.
 
 Lots of editors exist for OPL instrument data. Probably the most powerful
-one out there is http://www.adlibtracker.net/[AdlibTracker2].
+one out there is [AdlibTracker2](http://www.adlibtracker.net/).
 AT2 is actually a tracker for making songs, but it has an instrument
 editor built-in. I'll give some instructions for how to use this.
 
 First of all, modern computers don't have an OPL chip, so you'll need to
-use http://www.dosbox.com/[DOSbox], which can emulate one. You need to do
+use [DOSBox](http://www.dosbox.com/), which can emulate one. You need to do
 this even if you're using Windows. Download a copy of AT2 off the website
 and a copy of DOSbox, and get the one running in the other.
 
@@ -76,8 +76,10 @@ appear next to “iNS_01” in the first slot.
 To hear what the instrument currently sounds like, you can use the keys
 on your keyboard like a piano:
 
-   S D   G H J    2 3   5 6 7
-  Z X C V B N M  Q W E R T Y U
+```
+ S D   G H J    2 3   5 6 7
+Z X C V B N M  Q W E R T Y U
+```
 
 To improve the current instrument settings, press tab to bring up the
 instrument editor. You'll get a panel with a wide range of different
@@ -99,7 +101,7 @@ load SBI format instrument files, it can only save in its own “a2i”
 instrument format. Fortunately we can convert back into SBI format
 later.
 
-== Generating a new GENMIDI
+## Generating a new GENMIDI
 
 Now you've made your snazzy new instrument, you'll want to hook it into
 the GENMIDI lump and try it out in-game. Put your .a2i file into the
@@ -111,24 +113,32 @@ and for percussion. There are some instructions at the top of the file
 for how to write these definitions, so I won't repeat them here. But if
 your file is named eg. snazzy.a2i, you'll want to write something like:
 
-  Instrument("snazzy.a2i"),
+```
+Instrument("snazzy.a2i"),
+```
 
 If you're editing a percussion instrument, make sure that you remember
 to specify a note you want to play. For example, for 'C#' in Octave -3:
 
-  Instrument("snazzy.a2i", note=On3.Cs)
+```
+Instrument("snazzy.a2i", note=On3.Cs)
+```
 
 Once you're done, save your changes and type this to build a new GENMIDI
 for testing:
 
-  python3 mkgenmidi genmidi.lmp
+```shell
+python3 mkgenmidi genmidi.lmp
+```
 
 To try it out, get a source port with OPL emulation support (eg. Chocolate
 Doom) and add genmidi.lmp on the command line, eg.
 
-  chocolate-doom -file genmidi.lmp
+```shell
+chocolate-doom -file genmidi.lmp
+```
 
-== Converting back to SBI
+## Converting back to SBI
 
 Once you have your finished instrument, it's probably best if you convert
 from the rather ugly .a2i format into the more common .sbi format. More
@@ -137,7 +147,9 @@ editors instead of AT2. There's a useful script included that will do
 exactly this. Specify the name of the a2i file and the name of the
 desired output file, as follows:
 
-  python3 a2i-to-sbi snazzy.a2i snazzy.sbi
+```shell
+python3 a2i-to-sbi snazzy.a2i snazzy.sbi
+```
 
 Don't forget to update config.py to use the .sbi version of the file
 instead of the .a2i version!
