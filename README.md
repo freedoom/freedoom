@@ -215,7 +215,7 @@ LLMs. Contributions made with AI tools will be rejected. Specifically:
  * Issues, pull requests or comments submitted on Github must be
    primarily human-authored, with the one exception being that
    contributors may use LLMs for translation, if English is not their
-   first language. The original text should be human-written.
+   first language. The original text must be human-written.
  * The project maintainers reserve the right to grant narrow exceptions
    to this policy for specific use cases.
  * Refusal to abide by this policy or dishonesty regarding the
