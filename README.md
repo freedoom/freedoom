@@ -196,6 +196,31 @@ such as [Dropbox](https://www.dropbox.com/) and
 [Mega](https://mega.co.nz/), as well as others, are common and should
 be simple to use.
 
+#### Policy on AI contributions
+
+The _Freedoom_ project was intended from its inception to be a
+demonstration of the collective talents of the online Doom modding
+community. This goal is incompatible with the use of generative AI or
+LLMs. Contributions made with AI tools will be rejected. Specifically:
+
+ * Generative AI tools may not be used to produce any of the content of
+   _Freedoom_, including but not limited to its graphics, levels, music,
+   sound effects, manual or any other content.
+ * Generative AI or LLM-based coding "agents" may not be used for any of
+   the _Freedoom_ source code, including its build system or
+   accompanying scripts.
+ * Examples of generative AI systems that are banned include Claude,
+   Gemini and ChatGPT, but the ban is not limited to these specific
+   examples.
+ * Issues, pull requests or comments submitted on Github must be
+   primarily human-authored, with the one exception being that
+   contributors may use LLMs for translation, if English is not their
+   first language. The original text must be human-written.
+ * The project maintainers reserve the right to grant narrow exceptions
+   to this policy for specific use cases.
+ * Refusal to abide by this policy or dishonesty regarding the
+   provenance of submitted content may lead to a ban from the project.
+
 #### Crediting information
 
 *Freedoom* is made up of submissions from many people all over the
