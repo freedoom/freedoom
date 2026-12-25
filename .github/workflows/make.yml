@@ -19,7 +19,7 @@ jobs:
       run: |
         sudo apt update
         sudo apt install python3-pil asciidoc unzip zip ruby dos2unix \
-                         inkscape deutex
+                         inkscape deutex pandoc
         sudo gem install asciidoctor-pdf --pre
     - name: Build
       id: buildstep
