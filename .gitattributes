@@ -1,7 +1,10 @@
-# Auto detect text files and perform LF normalization
-* text eol=lf
-
-*.png -text
-*.wad -text
-*.wav -text
-*.mid -text
+Makefile text eol=lf
+README   text eol=lf
+*.adoc   text eol=lf
+*.cfg    text eol=lf
+*.conf   text eol=lf
+*.md     text eol=lf
+*.py     text eol=lf
+*.svg    text eol=lf
+*.txt    text eol=lf
+*.xml    text eol=lf
