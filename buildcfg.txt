@@ -614,6 +614,9 @@ M_DOOM   13 -16
 ; Used both in phase 2 and phase 1 (E4):
 INTERPIC	0	0
 
+; Cursor for ZDoom-based ports
+DOOMCURS
+
 #ifdef PHASE2
 HELP	0	0
 #endif
@@ -1075,9 +1078,6 @@ WIA20402 = empty
 WIA20500 = empty
 WIA20501 = empty
 WIA20502 = empty
-
-; Cursor for ZDoom-based ports
-DOOMCURS
 
 #else /* #ifndef PHASE2 */
 
